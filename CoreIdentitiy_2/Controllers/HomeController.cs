@@ -163,7 +163,11 @@ namespace CoreIdentitiy_2.Controllers
             {
 
                 AppUser appUser = await _userManager.FindByNameAsync(model.UserName); //await ile bir taskin direk sonucunu beklediðiniz içinonu elde ederiz
-                
+                if (appUser == null)
+                {
+                    ModelState.AddModelError("", "Kullanýcý bulunamadý.");
+                    return View(model);
+                }
                 //Kullancýyý ismine göre bul
                 SignInResult result = await _signInManager.PasswordSignInAsync(appUser, model.Password, model.RememberMe,true);
 
